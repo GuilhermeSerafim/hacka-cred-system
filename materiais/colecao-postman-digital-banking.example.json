@@ -1,0 +1,308 @@
+{
+  "info": {
+    "name": "Digital Banking — modelo público",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "login"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clientId\": \"{{clientId}}\",\n  \"clientSecret\": \"{{clientSecret}}\",\n  \"user\": {\n    \"cpf\": \"{{username}}\",\n    \"password\": \"{{password}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('token');",
+              "pm.test('Login aceito', () => {",
+              "  pm.expect(pm.response.code).to.be.oneOf([200, 201, 202, 204]);",
+              "});",
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  const result = pm.response.text() ? pm.response.json() : {};",
+              "  const data = result.data || {};",
+              "  const token = result.token || result.accessToken || result.access_token || data.token || data.accessToken || data.access_token;",
+              "  pm.test('Resposta contém um token', () => {",
+              "    pm.expect(typeof token).to.equal('string');",
+              "    pm.expect(Boolean(token && token.trim())).to.equal(true);",
+              "  });",
+              "  if (typeof token === 'string' && token.trim()) pm.collectionVariables.set('token', token);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Home",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "AuthHeader",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/home",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "home"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Listar cartões",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "AuthHeader",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cartoes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cartoes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Consultar cartão",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "AuthHeader",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cartoes/{{cardId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cartoes",
+            "{{cardId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Faturas anteriores",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "AuthHeader",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cartoes/{{cardId}}/faturas-anteriores",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cartoes",
+            "{{cardId}}",
+            "faturas-anteriores"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Consultar conta",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "AuthHeader",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/contas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "contas"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Consultar saldo",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "AuthHeader",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/contas/{{contaId}}/saldo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "contas",
+            "{{contaId}}",
+            "saldo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Consultar transações",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "AuthHeader",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/contas/{{contaId}}/transacoes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "contas",
+            "{{contaId}}",
+            "transacoes"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://example.invalid",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "cardId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "contaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "transacaoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clientId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clientSecret",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "hackathon-credsystem",
+    "slug": "hackathon-credsystem",
+    "scheme": "credsystemdupla7",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "br.com.dupla7.credsystem",
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-font",
+      "expo-secure-store",
+      "expo-asset"
+    ]
+  }
+}

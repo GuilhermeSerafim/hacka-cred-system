@@ -1,0 +1,11 @@
+{
+  "name": "@dupla7/cartao",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "peerDependencies": {
+    "@expo/vector-icons": "^15.0.2",
+    "react": "^19.3.0",
+    "react-native": "0.88.x"
+  }
+}

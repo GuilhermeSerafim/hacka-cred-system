@@ -1,0 +1,65 @@
+{
+  "name": "hackathon-credsystem",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@callstack/repack": "5.5.0",
+    "@callstack/repack-expo": "0.0.1",
+    "@dupla7/cartao": "*",
+    "@dupla7/conta": "*",
+    "@expo/vector-icons": "^15.0.2",
+    "@module-federation/enhanced": "2.9.2",
+    "@react-native-community/cli": "21.1.1",
+    "@react-native-community/cli-platform-android": "^21.1.1",
+    "@react-native-community/netinfo": "12.0.1",
+    "@rspack/core": "1.7.12",
+    "expo": "~58.1.1",
+    "expo-asset": "~58.0.21",
+    "expo-constants": "~58.0.16",
+    "expo-file-system": "~58.0.16",
+    "expo-font": "~58.0.12",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.0.34",
+    "expo-secure-store": "~58.0.3",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1"
+  },
+  "devDependencies": {
+    "@react-native/assets-registry": "^0.88.1",
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "30.0.0",
+    "@types/react": "~19.3.0",
+    "babel-preset-expo": "~58.0.28",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.16",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android --go",
+    "ios": "expo start --ios --go",
+    "web": "expo start --web",
+    "lint": "expo lint",
+    "test": "jest",
+    "sandbox": "node scripts/sandbox-login.cjs",
+    "architecture": "node scripts/module-boundaries.cjs",
+    "test:federation": "node --test lib/federation/update-policy.node.cjs",
+    "android:release": "node scripts/android-release.cjs",
+    "android:bundle": "node scripts/android-bundle.cjs",
+    "card:bundle": "node scripts/card-release.cjs",
+    "card:serve": "node scripts/card-serve.cjs"
+  },
+  "jest": {
+    "preset": "jest-expo"
+  },
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ]
+}
