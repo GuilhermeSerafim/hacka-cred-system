@@ -10,7 +10,7 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.guilhermeserafim.hackacredsystem",
+      "package": "dev.hackacredsystem.mobile",
       "predictiveBackGestureEnabled": false
     },
     "plugins": [

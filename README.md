@@ -1,8 +1,8 @@
 # Como mudar a tela da fatura em um app Android já instalado?
 
-Sou Guilherme Serafim e desenvolvi este aplicativo individualmente para o hackathon da Credsystem. O app usa React Native e oferece duas jornadas depois do login. Em **Minha Conta**, a pessoa consulta saldo e extrato. Em **Meus Cartões**, vê limite, fatura e histórico. Na abertura do evento, a Credsystem contou que mantinha cerca de 100 apps de parceiros. Se vários parceiros usam a mesma tela de fatura, uma pequena mudança nessa tela pode exigir uma nova publicação de cada app na loja. [Contexto do evento](docs/contexto-apresentacao.md) · [Desafio proposto](DESAFIO.md)
+O app do hackathon da Credsystem usa React Native e oferece duas jornadas depois do login. Em **Minha Conta**, a pessoa consulta saldo e extrato. Em **Meus Cartões**, vê limite, fatura e histórico. Na abertura do evento, a Credsystem contou que mantinha cerca de 100 apps de parceiros. Se vários parceiros usam a mesma tela de fatura, uma pequena mudança nessa tela pode exigir uma nova publicação de cada app na loja. [Contexto do evento](docs/contexto-apresentacao.md) · [Desafio proposto](DESAFIO.md)
 
-Para estudar esse problema, fiz uma mudança visível no celular.
+O experimento usa uma mudança que dá para reconhecer no celular ao abrir a fatura.
 
 | Ao abrir Meus Cartões | O que aparece |
 |---|---|
@@ -11,13 +11,13 @@ Para estudar esse problema, fiz uma mudança visível no celular.
 
 Os valores continuam vindo da **API**, o serviço que o app consulta para obter os dados financeiros. Uma compra nova pode mudar o total mesmo com a tela v1. Acrescentar o título muda o código que desenha a tela. A pergunta do experimento é se o app consegue receber **esse código** depois da instalação, mantendo a mesma versão de Conta. [Ver a v1](federation/remote-v1.tsx) · [Ver o que a v2 acrescenta](federation/remote-v2.tsx)
 
-**O que já foi verificado.** No Android físico, percorri Conta e Cartão com um único login. No computador, publiquei Cartão v2 em um servidor local e baixei os dois arquivos de código. Falta a prova que liga as duas pontas. O teste exige reabrir **Meus Cartões** no mesmo app Android instalado e ver o novo título aparecer. [Evidências e medições](docs/resultados-e-caso-teamworks.md)
+**O que já foi verificado.** No Android físico, um único login deu acesso a Conta e Cartão. No computador, o servidor local entregou os dois arquivos de código de Cartão v2. Falta a prova que liga as duas pontas. O teste exige reabrir **Meus Cartões** no mesmo app Android instalado e ver o novo título aparecer. [Evidências e medições](docs/resultados-e-caso-teamworks.md)
 
-[Comparar as arquiteturas](#quais-arquiteturas-poderiam-entregar-essa-mudança) · [Entender as decisões](#por-que-escolhi-essa-arquitetura) · [Ler o comparativo A/B/C](#o-que-são-os-testes-a-b-e-c) · [Reproduzir o experimento](#como-reproduzir)
+[Comparar as arquiteturas](#quais-arquiteturas-poderiam-entregar-essa-mudança) · [Entender as decisões](#por-que-essa-arquitetura) · [Ler o comparativo A/B/C](#o-que-são-os-testes-a-b-e-c) · [Reproduzir o experimento](#como-reproduzir)
 
 ## Quais arquiteturas poderiam entregar essa mudança?
 
-Dividi o produto por **domínio**, uma responsabilidade que faz sentido para o cliente. Conta conhece saldo e extrato. Cartão conhece limite e fatura. O app principal cuida do login, da tela inicial e da navegação. Organizei os dois domínios em pacotes no mesmo repositório, um **monorepo**. O recurso *workspaces* do npm conecta esses pacotes ao app. Com isso, posso alterar a fatura e testar Cartão isoladamente. Resta decidir **o que precisa ser publicado** para o cliente ver a mudança.
+O produto se divide em **domínios**, cada um com uma responsabilidade que faz sentido para o cliente. Conta conhece saldo e extrato. Cartão conhece limite e fatura. O app principal cuida do login, da tela inicial e da navegação. Cada domínio tem seu próprio pacote. Os dois ficam no mesmo repositório, um **monorepo**. O recurso *workspaces* do npm conecta esses pacotes ao app. Assim, uma alteração na fatura pode ser testada em Cartão isoladamente. A decisão seguinte é **o que precisa ser publicado** para o cliente ver a mudança.
 
 | Caminho considerado | Como o título chegaria ao celular | Quando esse caminho faz sentido |
 |---|---|---|
@@ -28,19 +28,19 @@ Dividi o produto por **domínio**, uma responsabilidade que faz sentido para o c
 
 Um **microfrontend**, neste projeto, é uma parte da interface que tem uma responsabilidade de negócio, uma entrada conhecida pelo app e um caminho próprio de entrega. Só Cartão recebeu esse mecanismo. Conta ficou integrada ao app e serviu de referência. Se apenas a fatura mudar, o extrato deve continuar funcionando na mesma instalação. [Arquitetura implementada](docs/arquitetura.md) · [O conceito de microfrontends, por Cam Jackson](https://martinfowler.com/articles/micro-frontends.html)
 
-## Por que escolhi essa arquitetura?
+## Por que essa arquitetura?
 
 Um **ADR** (*Architecture Decision Record*, ou registro de decisão arquitetural) registra o problema, as alternativas consideradas e as consequências da escolha. As três decisões do projeto respondem a momentos diferentes da mesma jornada.
 
-1. **Quando mudo a tela da fatura, o que preciso publicar?** Escolhi publicar **Cartão**. O Re.Pack gera os arquivos de JavaScript da tela. O Module Federation permite que o app principal, chamado de *host*, abra a tela exposta por esses arquivos durante o uso. Integrei esse mecanismo na rota real **Meus Cartões** para que a prova pudesse acontecer dentro do mesmo app que fez o login. A contrapartida é manter um contrato compatível entre versões. Se a tela precisar de uma biblioteca nativa que o aplicativo instalado ainda não contém, pode ser necessário distribuir um novo app. [ADR 0001 · Publicar Cartão separadamente](docs/adr/0001-publicar-cartao-independentemente-do-app.md)
-2. **Ao abrir a fatura pela primeira vez, o cliente deveria esperar pelo download da tela?** Escolhi incluir **Cartão v1** na instalação. Consultar a fatura é uma das duas jornadas centrais, inclusive para quem tem internet limitada. Com a tela já presente, basta consultar a API para buscar os dados atuais. O custo aparece na instalação de todos, inclusive de quem usa apenas Conta. [ADR 0002 · Incluir a primeira tela na instalação](docs/adr/0002-embutir-cartao-v1-no-app-principal.md)
-3. **Se a v1 funciona e o cliente está usando a franquia de dados, vale baixar a v2 agora?** Escolhi adiar a atualização. A pessoa pode conferir a fatura atual usando a apresentação anterior. A atualização visual opcional fica para uma próxima verificação em que o Android indique que a conexão não é tarifada. Se faltar espaço ou o download for interrompido, o carregador descarta os arquivos parciais e conserva a versão funcional. [ADR 0003 · Adiar o download opcional](docs/adr/0003-adiar-atualizacao-opcional-em-rede-tarifada.md) · [Política de recuperação](docs/especificacao-modularizacao.md)
+1. **Quando a tela da fatura muda, o que precisa ser publicado?** O código de **Cartão** tem publicação própria. O Re.Pack gera os arquivos de JavaScript da tela. O Module Federation permite que o app principal, chamado de *host*, abra a tela exposta por esses arquivos durante o uso. A rota **Meus Cartões** usa esse mecanismo para que o teste aconteça no mesmo app em que a pessoa fez login. A contrapartida é manter um contrato compatível entre versões. Se a tela precisar de uma biblioteca nativa que o aplicativo instalado ainda não contém, pode ser necessário distribuir um novo app. [ADR 0001 · Publicar Cartão separadamente](docs/adr/0001-publicar-cartao-independentemente-do-app.md)
+2. **Ao abrir a fatura pela primeira vez, o cliente deveria esperar pelo download da tela?** A instalação já inclui **Cartão v1**. Consultar a fatura é uma das duas jornadas centrais, inclusive para quem tem internet limitada. Com a tela já presente, basta consultar a API para buscar os dados atuais. O custo aparece na instalação de todos, inclusive de quem usa apenas Conta. [ADR 0002 · Incluir a primeira tela na instalação](docs/adr/0002-embutir-cartao-v1-no-app-principal.md)
+3. **Se a v1 funciona e o cliente está usando a franquia de dados, vale baixar a v2 agora?** O app adia a atualização. A pessoa pode conferir a fatura atual usando a apresentação anterior. A atualização visual opcional fica para uma próxima verificação em que o Android indique que a conexão não é tarifada. Se faltar espaço ou o download for interrompido, o carregador descarta os arquivos parciais e conserva a versão funcional. [ADR 0003 · Adiar o download opcional](docs/adr/0003-adiar-atualizacao-opcional-em-rede-tarifada.md) · [Política de recuperação](docs/especificacao-modularizacao.md)
 
 ## Por onde a mudança passa no código?
 
 Na rota de Cartão, o host fornece uma função para consultar a API usando a sessão ativa (`request`), uma ação para voltar à Home (`onBack`) e o tema claro ou escuro (`mode`). Esse acordo é o **contrato** da tela. Assim, Cartão consegue buscar a fatura sem importar código de Conta nem implementar um segundo login. Conta recebe o mesmo tipo de ajuda para abrir o extrato. O token de login fica sob responsabilidade do app principal. [Rota de Cartão](app/card/index.tsx) · [Rota de Conta](app/account/index.tsx) · [Consultas autenticadas](lib/useBanking.ts)
 
-O desenho acompanha o app que já inclui Cartão v1, chamado de **build B** no experimento. Quando a pessoa abre a fatura, a API bancária fornece os **valores**. Quando publico uma nova tela, o servidor de módulos fornece o **código**.
+O desenho acompanha o app que já inclui Cartão v1, chamado de **build B** no experimento. Quando a pessoa abre a fatura, a API bancária fornece os **valores**. O servidor de módulos fornece o **código** quando há uma nova tela disponível.
 
 ```mermaid
 flowchart LR
@@ -69,7 +69,7 @@ No servidor de módulos, `release.json` é o **manifesto**, uma lista da versão
 | **B menos A** | Ambos começam com Conta e Cartão disponíveis localmente. | Quanto custa acrescentar a capacidade de atualizar Cartão separadamente? |
 | **B menos C** | Ambos têm o mesmo mecanismo de atualização. | Quanto custa entregar Cartão já instalado? Em troca, quanta espera ele evita no primeiro toque? |
 
-**O que medi no computador.** Recompilei as três variantes a partir da mesma revisão (`d89eb26`), com Node.js 22.18.0 e a mesma URL de exemplo. Medi o JavaScript de produção em disco, minificado e sem compressão. O arquivo principal se chama `index.bundle`. A última coluna soma a ele os arquivos auxiliares de JavaScript do app. [Código usado nas três compilações](https://github.com/GuilhermeSerafim/hacka-cred-system/commit/d89eb26cadd03cc28cacd933c6544eae7a593859)
+**Medição no computador.** Os três builds usam a mesma revisão (`d89eb26`), Node.js 22.18.0 e a mesma URL de exemplo. A tabela mostra o tamanho do JavaScript de produção em disco, minificado e sem compressão. O arquivo principal se chama `index.bundle`. A última coluna soma a ele os arquivos auxiliares de JavaScript do app. Para consultar a revisão no clone local, use `git show d89eb26`.
 
 | Variante | Só o arquivo principal | Principal + JavaScript auxiliar |
 |---|---:|---:|
@@ -85,11 +85,11 @@ Para saber o custo **para o cliente**, falta instalar cada variante do zero **no
 
 ## O que já foi demonstrado?
 
-| Onde | Como verifiquei | Resultado |
+| Onde | Procedimento | Resultado |
 |---|---|---|
-| Android físico com **Expo Go**, o app de desenvolvimento do Expo | Fiz login, abri Conta, voltei à Home e abri Cartão e o histórico. | Saldo, limite disponível e o total de uma fatura anterior coincidiram com o sandbox, o ambiente de testes da organização. O Expo Go usou a tela local. |
-| Testes automatizados | Testei as telas com respostas de exemplo e tentei criar uma dependência direta entre os pacotes nos dois sentidos. Simulei também incompatibilidade, falta de espaço e rede tarifada. | A regra de arquitetura bloqueou as duas dependências. Os testes verificam quando adiar o download e como preservar a versão funcional. |
-| Servidor local, usando o repositório público | Compilei Cartão v2, baixei os dois arquivos e conferi seus tamanhos e checksums com o manifesto. | O arquivo que expõe o módulo teve **11.152 bytes** e o arquivo com o código da tela teve **11.112 bytes** na reprodução de 07/12/2026. |
+| Android físico com **Expo Go**, o app de desenvolvimento do Expo | Login → Minha Conta → Home → Meus Cartões → Faturas anteriores. | Saldo, limite disponível e o total de uma fatura anterior coincidiram com o sandbox, o ambiente de testes da organização. O Expo Go usou a tela local. |
+| Testes automatizados | Os testes exercitaram as telas com respostas de exemplo, tentaram criar dependências entre os pacotes nos dois sentidos e simularam incompatibilidade, falta de espaço e rede tarifada. | A regra de arquitetura bloqueou as duas dependências. Os testes verificam quando adiar o download e como preservar a versão funcional. |
+| Servidor local, usando o repositório público | A verificação compilou Cartão v2, baixou os dois arquivos e comparou seus tamanhos e somas de verificação com o manifesto. | O arquivo que expõe o módulo teve **11.152 bytes** e o arquivo com o código da tela teve **11.112 bytes** na reprodução de 07/12/2026. |
 
 **A prova de ponta a ponta ainda está pendente.** Para concluí-la, falta instalar B com Cartão v1, publicar só Cartão v2 e ver **“Resumo da fatura”** no mesmo aparelho, registrando que as versões do APK e de Conta permaneceram iguais. Também falta medir no celular o efeito da atualização sobre franquia, armazenamento e tempo de abertura. [Critérios de aceitação e estado de cada teste](docs/especificacao-modularizacao.md)
 
@@ -153,7 +153,7 @@ Se preferir conectar computador e celular pelo mesmo Wi-Fi, execute `npm run san
 <details>
 <summary><strong>Para investigar a troca de Cartão v1 por v2 no APK B</strong></summary>
 
-O ambiente usado no hackathon incluía JDK 21, Gradle Wrapper, Android SDK 37, Build Tools 37.0.0, NDK 27.1.12297006, CMake 3.22.1 e ADB. Configure `ANDROID_HOME`, inclua `platform-tools` no `PATH` e autorize o Android. O identificador deste app é `com.guilhermeserafim.hackacredsystem`. Se você usou um APK anterior à mudança de identificador, o Android guarda os dois como apps separados e pede um novo login neste. Use um aparelho ou perfil de teste com instalação limpa, para começar sem módulos de Cartão em cache.
+O ambiente usado no hackathon incluía JDK 21, Gradle Wrapper, Android SDK 37, Build Tools 37.0.0, NDK 27.1.12297006, CMake 3.22.1 e ADB. Configure `ANDROID_HOME`, inclua `platform-tools` no `PATH` e autorize o Android. O identificador deste app é `dev.hackacredsystem.mobile`. Se você usou um APK anterior à mudança de identificador, o Android guarda os dois como apps separados e pede um novo login neste. Use um aparelho ou perfil de teste com instalação limpa, para começar sem módulos de Cartão em cache.
 
 1. Mantenha a API acessível e o servidor de módulos da porta 4318 desligado. No computador, prepare o APK, instale-o e inicie a ponte de login.
 
@@ -165,7 +165,7 @@ O ambiente usado no hackathon incluía JDK 21, Gradle Wrapper, Android SDK 37, B
    npm run sandbox
    ```
 
-2. Abra o app instalado, entre e toque em **Meus Cartões**. Registre a v1 embutida com uma captura da tela e volte à Home. Guarde o identificador do código de Conta com `git rev-parse HEAD:packages/conta`. No Android, `adb shell pm path com.guilhermeserafim.hackacredsystem` informa o caminho do APK instalado. Use `adb shell sha256sum CAMINHO_DO_APK`, substituindo o marcador pelo caminho de `base.apk`, sem o prefixo `package:`.
+2. Abra o app instalado, entre e toque em **Meus Cartões**. Registre a v1 embutida com uma captura da tela e volte à Home. Guarde o identificador do código de Conta com `git rev-parse HEAD:packages/conta`. No Android, `adb shell pm path dev.hackacredsystem.mobile` informa o caminho do APK instalado. Use `adb shell sha256sum CAMINHO_DO_APK`, substituindo o marcador pelo caminho de `base.apk`, sem o prefixo `package:`.
 3. Em outro terminal, execute `npm run card:bundle -- 2` e `npm run card:serve -- 2`. Com uma rede que o Android classifique como não tarifada, abra **Meus Cartões**, aguarde o download, volte à Home e abra a tela novamente.
 4. Registre `version` no manifesto `release.json` e procure o título **“Resumo da fatura”** no celular. Reabra **Minha Conta** e consulte o extrato. Compare a soma SHA-256 do APK com a do passo 2. O título visível mostra qual tela abriu, e a mesma soma confirma que o binário com Conta continua idêntico. Para medir A e C no mesmo aparelho, `android:release` também aceita essas duas letras. [Protocolo de publicação e falhas](docs/especificacao-modularizacao.md)
 
@@ -173,7 +173,7 @@ O ambiente usado no hackathon incluía JDK 21, Gradle Wrapper, Android SDK 37, B
 
 ## Onde aprofundar
 
-- **Para entender o que conta como prova**, leia a especificação. Cada código `MOD-xx` identifica um cenário de aceitação. Por exemplo, `MOD-03` exige ver o novo título no mesmo APK e `MOD-06` exige preservar a tela funcional se faltar espaço durante a atualização. Os ADRs registram por que escolhi esses comportamentos. A especificação descreve como verificá-los. [Especificação e critérios de aceitação](docs/especificacao-modularizacao.md)
+- **Para entender o que conta como prova**, leia a especificação. Cada código `MOD-xx` identifica um cenário de aceitação. Por exemplo, `MOD-03` exige ver o novo título no mesmo APK e `MOD-06` exige preservar a tela funcional se faltar espaço durante a atualização. Os ADRs explicam o motivo de cada decisão. A especificação descreve como verificá-los. [Especificação e critérios de aceitação](docs/especificacao-modularizacao.md)
 - **Para alterar o app**, comece pelas [rotas](app), siga até [Conta](packages/conta) ou [Cartão](packages/cartao) e use o [mapa de responsabilidades](docs/arquitetura.md) para localizar as consultas e os testes.
-- **Para comparar com outro produto**, a Teamworks já distribuía sete miniapps como pacotes npm, mas as mudanças ainda esperavam pela publicação do app principal. A Callstack relata que separar a entrega reduziu o tempo de publicação de um miniapp de um a dois dias para cerca de dez minutos. Neste projeto, medi o tamanho dos arquivos e documentei como medir a experiência no Android. [Estudo da Teamworks pela Callstack](https://www.callstack.com/case-studies/accelerating-teamworks-mobile-delivery-with-re-pack-and-module-federation)
+- **Para comparar com outro produto**, a Teamworks já distribuía sete miniapps como pacotes npm, mas as mudanças ainda esperavam pela publicação do app principal. A Callstack relata que separar a entrega reduziu o tempo de publicação de um miniapp de um a dois dias para cerca de dez minutos. Neste projeto, as medições disponíveis cobrem o tamanho dos arquivos. O protocolo descreve como medir o efeito no Android. [Estudo da Teamworks pela Callstack](https://www.callstack.com/case-studies/accelerating-teamworks-mobile-delivery-with-re-pack-and-module-federation)
 - **Para rastrear a evidência**, consulte os resultados do projeto. A edição pública parte da revisão `5bd6473` do projeto do hackathon. Os registros de 05/12/2026 identificam as revisões originais usadas em cada medição. [Resultados do projeto](docs/resultados-e-caso-teamworks.md) · [Índice de engenharia](docs/README.md)

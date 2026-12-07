@@ -1,6 +1,6 @@
 # Arquitetura do aplicativo
 
-Se amanhã mudar apenas a apresentação da fatura, o objetivo é publicar só o código de **Cartão**. A Credsystem relatou manter cerca de 100 apps de parceiros. Vincular toda mudança de tela a uma nova versão de cada app multiplica o trabalho de distribuição. Guilherme Serafim separou Conta e Cartão em dois domínios e deu a Cartão um caminho próprio de publicação. [Contexto da reunião](contexto-apresentacao.md) · [Decisão de arquitetura](adr/0001-publicar-cartao-independentemente-do-app.md)
+A Credsystem relatou manter cerca de 100 apps de parceiros. Vincular toda mudança de tela a uma nova versão de cada app multiplica o trabalho de distribuição. O aplicativo separa **Conta** e **Cartão** em dois domínios. Quando muda apenas a apresentação da fatura, o objetivo é distribuir a nova tela pelo módulo de Cartão e manter as versões instaladas do app e de Conta. [Contexto da reunião](contexto-apresentacao.md) · [Decisão de arquitetura](adr/0001-publicar-cartao-independentemente-do-app.md)
 
 O **monorepo com npm workspaces** permite desenvolver e testar Conta e Cartão em pacotes separados dentro do mesmo repositório. **Re.Pack** compila o código de Cartão para distribuição. **Module Federation** permite que o app Android instalado carregue uma versão compatível desse código durante o uso. O build principal é o **B**, que já inclui Cartão v1 para a primeira consulta. [Workspaces do projeto](../package.json) · [Configuração do app Android](../rspack.config.mjs)
 
@@ -48,7 +48,7 @@ O exemplo do hackathon acrescenta o título **“Resumo da fatura”**. É uma m
 
 ## Como executar e interpretar os testes
 
-Na edição pública, o Android identifica o app pelo pacote `com.guilhermeserafim.hackacredsystem`. Os links do app usam o esquema `hackacredsystem`. Para limitar o build de release a uma arquitetura de CPU, defina `HACKA_CRED_ANDROID_ABI` antes de executar `npm run android:release`. [Configuração do app](../app.json) · [Build de release](../scripts/android-release.cjs)
+Na edição pública, o Android identifica o app pelo pacote `dev.hackacredsystem.mobile`. Os links do app usam o esquema `hackacredsystem`. Para limitar o build de release a uma arquitetura de CPU, defina `HACKA_CRED_ANDROID_ABI` antes de executar `npm run android:release`. [Configuração do app](../app.json) · [Build de release](../scripts/android-release.cjs)
 
 | Ambiente | O que abre em Meus Cartões | Pergunta que responde |
 |---|---|---|

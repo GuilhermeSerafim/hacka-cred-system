@@ -13,7 +13,7 @@ O design, os estados de tela e a navegação deveriam seguir a referência visua
 
 ## Arquitetura e modularização
 
-A modularização era o principal diferencial técnico. A banca avaliava quem é responsável por cada jornada, como o app se comunica com os módulos, quem controla as rotas e quais dependências atravessam a fronteira entre Conta e Cartão. O regulamento aceitava Module Federation, pacotes desacoplados em monorepo ou outra estratégia que demonstrasse essas propriedades. Guilherme Serafim organizou Conta e Cartão em pacotes locais e implementou a publicação independente do código de Cartão. [Arquitetura do aplicativo](docs/arquitetura.md)
+A modularização era o principal diferencial técnico. A banca avaliava quem é responsável por cada jornada, como o app se comunica com os módulos, quem controla as rotas e quais dependências atravessam a fronteira entre Conta e Cartão. O regulamento aceitava Module Federation, pacotes desacoplados em monorepo ou outra estratégia que demonstrasse essas propriedades. O aplicativo organiza Conta e Cartão em pacotes locais e permite publicar o código de Cartão separadamente. [Arquitetura do aplicativo](docs/arquitetura.md)
 
 ## Critérios de avaliação
 

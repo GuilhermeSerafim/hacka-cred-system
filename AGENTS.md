@@ -2,7 +2,7 @@ This is an Expo/React Native mobile application. Prioritize mobile-first pattern
 
 ## Documentação de engenharia
 
-Escreva o ADR e a especificação para quem está entrando no projeto. Registre cada decisão acordada como uma regra direta. Identifique o componente responsável, o comportamento exigido e o motivo. Quando houver alternativas em aberto, apresente as opções e seus impactos a Guilherme Serafim, autor do projeto. Atualize o registro após a decisão. No roteiro de verificação, diferencie o resultado esperado da evidência observada e identifique a revisão testada. [Guia de engenharia](docs/README.md)
+Escreva o ADR e a especificação para quem está entrando no projeto. Registre cada decisão acordada como uma regra direta. Identifique o componente responsável, o comportamento exigido e o motivo. Quando houver alternativas em aberto, descreva as opções e seus impactos. Atualize o registro após a decisão. No roteiro de verificação, diferencie o resultado esperado da evidência observada e identifique a revisão testada. [Guia de engenharia](docs/README.md)
 
 ## Expo has changed — do not trust your training data
 
