@@ -72,6 +72,8 @@ npm run card:serve -- 2
 
 Com o servidor em execução, abra `http://127.0.0.1:4318/release.json`. Confira `version`, `contract` e os arquivos listados. O manifesto em disco fica em `dist/card/v2/release.json`. Essa etapa reproduz a distribuição local do código sem precisar do sandbox bancário. [Servidor do módulo](scripts/card-serve.cjs)
 
+Na reprodução de **07/12/2026** neste repositório público, o servidor entregou `Cartao.container.js.bundle` (11.152 bytes) e `federation_remote-v2_tsx.chunk.bundle` (11.112 bytes). Conferimos o tamanho e o MD5 de cada resposta contra o manifesto. A soma reproduziu os **22.264 bytes** do hackathon.
+
 ## Executar no Android
 
 **Ambiente.** O app usa React Native 0.88.1, Expo SDK 58 e Re.Pack 5.5.0. Para os fluxos com dados financeiros, configure localmente a coleção fornecida a quem tem acesso ao sandbox. A ponte usa seus parâmetros privados no computador. O celular recebe o token e o guarda no SecureStore. Os dados de teste correspondem a `username` e `password` da coleção autorizada. [Configuração da coleção](materiais/README.md)
