@@ -2,7 +2,7 @@
   "expo": {
     "name": "hackathon-credsystem",
     "slug": "hackathon-credsystem",
-    "scheme": "credsystemdupla7",
+    "scheme": "hackacredsystem",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -10,7 +10,7 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "br.com.dupla7.credsystem",
+      "package": "com.guilhermeserafim.hackacredsystem",
       "predictiveBackGestureEnabled": false
     },
     "plugins": [

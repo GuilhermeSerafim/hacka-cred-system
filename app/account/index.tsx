@@ -1,6 +1,6 @@
 import { Redirect, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { AccountScreen } from '@dupla7/conta';
+import { AccountScreen } from '@hacka-cred/conta';
 import { useAuth } from '../../contexts/AuthContext';
 import { useAppTheme } from '../../contexts/ThemeContext';
 import { useBanking } from '../../lib/useBanking';

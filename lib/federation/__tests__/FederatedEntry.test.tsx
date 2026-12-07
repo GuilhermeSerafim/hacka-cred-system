@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react-native';
 import { useEffect } from 'react';
 import { Text } from 'react-native';
-import type { CardScreenProps } from '@dupla7/cartao';
+import type { CardScreenProps } from '@hacka-cred/cartao';
 import { CardEntry } from '../FederatedEntry';
 import { loadInstalled } from '../storage';
 

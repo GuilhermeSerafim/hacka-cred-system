@@ -24,20 +24,20 @@ Mantenha Conta e Cartão em pacotes independentes no mesmo repositório. Cada do
 
 ## Motivo e alternativas
 
-A Credsystem relatou cerca de 100 apps de parceiros. Uma mudança comum pode exigir nova submissão de cada app às lojas. O hackathon avalia principalmente a construção dos módulos. A demonstração adicional verifica qual parte a equipe precisa publicar quando muda a fatura. [Reunião](../contexto-apresentacao.md) · [Síntese dos critérios](../../DESAFIO.md#arquitetura-e-modularização)
+A Credsystem relatou cerca de 100 apps de parceiros. Uma mudança comum pode exigir nova submissão de cada app às lojas. O hackathon avalia principalmente a construção dos módulos. A demonstração adicional verifica qual artefato precisa ser publicado quando muda a fatura. [Reunião](../contexto-apresentacao.md) · [Síntese dos critérios](../../DESAFIO.md#arquitetura-e-modularização)
 
 | Caminho considerado | O que acontece quando só a fatura muda |
 |---|---|
-| Federação restrita aos builds experimentais | Isola os riscos de integração, mas a equipe que mantém o app principal ainda precisaria de uma entrega conjunta para distribuir a nova fatura. |
-| Pacotes locais integrados no build | A dupla pode desenvolver e testar Cartão sozinho. Para distribuir a mudança, precisa gerar uma nova entrega do app. É o caminho com menos peças para operar. |
+| Federação restrita aos builds experimentais | Isola os riscos de integração. Distribuir a nova fatura ainda exigiria uma publicação do app principal. |
+| Pacotes locais integrados no build | Cartão pode ser desenvolvido e testado isoladamente. Distribuir a mudança exige uma nova entrega do app. É o caminho com menos peças para operar. |
 | Pacotes locais com atualização OTA do app | Uma atualização de JavaScript compatível pode chegar ao celular já instalado. O app inteiro continua sendo a unidade de publicação. [Como funciona o Expo Update](https://docs.expo.dev/eas-update/how-it-works/) |
-| Pacotes com Module Federation | A dupla pode publicar apenas o artefato de Cartão. Passa a responder também pela compatibilidade entre versões, pelo download e pela recuperação em caso de falha. |
+| Pacotes com Module Federation | Permite publicar apenas o artefato de Cartão. O app passa a controlar a compatibilidade entre versões, o download e a recuperação em caso de falha. |
 
 Uma interface dirigida pelo servidor permite reorganizar componentes que o app instalado já sabe renderizar. A experiência da Teamworks é referência para a publicação de código por domínio. Os números dessa equipe têm atribuição própria no [estudo de caso](../resultados-e-caso-teamworks.md).
 
 ## Consequências no Android
 
-Um app tradicional que já entrega Conta e Cartão também inclui o código dessas telas. Nesse cenário, o custo incremental da federação depende do runtime, de como os arquivos são empacotados e de possíveis cópias de bibliotecas ou imagens. Dentro da arquitetura federada, embutir Cartão v1 transfere parte do custo do primeiro acesso para a instalação de todos. Após baixar Cartão v2, a v1 embutida continua no binário até sua substituição. A dupla ainda não mediu esses custos.
+Um app tradicional que já entrega Conta e Cartão também inclui o código dessas telas. Nesse cenário, o custo incremental da federação depende do runtime, de como os arquivos são empacotados e de possíveis cópias de bibliotecas ou imagens. Dentro da arquitetura federada, embutir Cartão v1 transfere parte do custo do primeiro acesso para a instalação de todos. Após baixar Cartão v2, a v1 embutida continua no binário até sua substituição. A medição desses custos no aparelho segue pendente.
 
 Com Cartão v1 embutido, a primeira abertura da interface independe do servidor de módulos. Com Cartão sob demanda, quem usa apenas Conta evita esse download, e o primeiro acesso a Cartão depende da rede. Uma política por parceiro exige dados de uso de Cartão, custo instalado e latência. A inclusão de Cartão no pacote precisa ser definida ao gerar o build. Ocultar o atalho depois da instalação mantém o código no aparelho. [Comparação de builds e mitigações](../resultados-e-caso-teamworks.md#espaço-no-android-e-primeiro-acesso-à-fatura)
 

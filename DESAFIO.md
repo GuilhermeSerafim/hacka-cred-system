@@ -1,6 +1,6 @@
-# O desafio da Dupla 7
+# O desafio do hackathon Credsystem
 
-Esta síntese reúne as regras de avaliação apresentadas pela Credsystem no hackathon de 5 de dezembro de 2026. A tarefa era construir um aplicativo de serviços financeiros em React Native 0.80 ou superior, consumir o sandbox da organização e demonstrar as jornadas de Conta e Cartão em um celular Android. A equipe tinha três minutos para apresentar o app e explicar a arquitetura.
+Esta síntese reúne as regras de avaliação apresentadas pela Credsystem no hackathon de 5 de dezembro de 2026. A tarefa era construir um aplicativo de serviços financeiros em React Native 0.80 ou superior, consumir o sandbox da organização e demonstrar as jornadas de Conta e Cartão em um celular Android. A apresentação do app e da arquitetura durava três minutos.
 
 ## Fluxo esperado
 
@@ -13,7 +13,7 @@ O design, os estados de tela e a navegação deveriam seguir a referência visua
 
 ## Arquitetura e modularização
 
-A modularização era o principal diferencial técnico. A banca avaliava quem é responsável por cada jornada, como o app se comunica com os módulos, quem controla as rotas e quais dependências atravessam a fronteira entre Conta e Cartão. A equipe podia adotar Module Federation, pacotes desacoplados em monorepo ou outra estratégia que demonstrasse essas propriedades. A Dupla 7 combinou pacotes locais para organizar os domínios com publicação independente do código de Cartão. [Arquitetura da Dupla 7](docs/arquitetura.md)
+A modularização era o principal diferencial técnico. A banca avaliava quem é responsável por cada jornada, como o app se comunica com os módulos, quem controla as rotas e quais dependências atravessam a fronteira entre Conta e Cartão. O regulamento aceitava Module Federation, pacotes desacoplados em monorepo ou outra estratégia que demonstrasse essas propriedades. Guilherme Serafim organizou Conta e Cartão em pacotes locais e implementou a publicação independente do código de Cartão. [Arquitetura do aplicativo](docs/arquitetura.md)
 
 ## Critérios de avaliação
 
@@ -26,12 +26,12 @@ A modularização era o principal diferencial técnico. A banca avaliava quem é
 | README e reprodutibilidade | 10 |
 | Apresentação e demonstração no celular | 10 |
 
-A avaliação principal somava 100 pontos. A adaptação a diferentes telas Android servia como desempate. Os bônus elevavam o máximo a 115 pontos. O Firebase App Distribution valia 5 pontos quando a equipe disponibilizava um app funcional à banca e documentava como instalá-lo.
+A avaliação principal somava 100 pontos. A adaptação a diferentes telas Android servia como desempate. Os bônus elevavam o máximo a 115 pontos. O Firebase App Distribution valia 5 pontos pela distribuição de um app funcional à banca com instruções de instalação.
 
 ### Independência avançada dos módulos (10 pontos)
 
-A organização previa até 10 pontos extras por evidências de independência. Entre as demonstrações aceitas estavam abrir um domínio isoladamente, carregá-lo pelo app em tempo de execução, mostrar seu contrato público, verificar a ausência de imports diretos entre domínios ou manter a outra jornada disponível após uma falha. [Cenários de aceitação da dupla](docs/especificacao-modularizacao.md)
+A organização previa até 10 pontos extras por evidências de independência. Entre as demonstrações aceitas estavam abrir um domínio isoladamente, carregá-lo pelo app em tempo de execução, mostrar seu contrato público, verificar a ausência de imports diretos entre domínios ou manter a outra jornada disponível após uma falha. [Cenários de aceitação do aplicativo](docs/especificacao-modularizacao.md)
 
-## README da equipe
+## README da entrega
 
 A entrega exigia o código na branch `main` e um README que permitisse a outra pessoa instalar as dependências, configurar o ambiente, rodar o app e testar as jornadas no Android. O documento também devia registrar versões, organização do código, estratégia de modularização, decisões e limitações conhecidas. O acesso à distribuição de testes deveria ser explicado quando utilizado. [Guia de execução](README.md)

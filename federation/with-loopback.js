@@ -19,13 +19,13 @@ tasks.configureEach { task ->
     return mod;
   });
   config = withAndroidManifest(config, mod => {
-    mod.modResults.manifest.application[0].$['android:networkSecurityConfig'] = '@xml/dupla7_network_security';
+    mod.modResults.manifest.application[0].$['android:networkSecurityConfig'] = '@xml/hackacred_network_security';
     return mod;
   });
   return withDangerousMod(config, ['android', async mod => {
     const resources = path.join(mod.modRequest.platformProjectRoot, 'app/src/main/res/xml');
     await fs.mkdir(resources, { recursive: true });
-    await fs.writeFile(path.join(resources, 'dupla7_network_security.xml'), [
+    await fs.writeFile(path.join(resources, 'hackacred_network_security.xml'), [
       '<?xml version="1.0" encoding="utf-8"?>',
       '<network-security-config>',
       '  <base-config cleartextTrafficPermitted="false" />',

@@ -1,4 +1,4 @@
-# Resultados da Dupla 7 e o caso Teamworks
+# Resultados do aplicativo e o caso Teamworks
 
 Use este documento para reproduzir as verificações e citar resultados na apresentação. A Credsystem relatou que uma mudança comum pode exigir nova submissão de cerca de 100 apps de parceiros. A demonstração em Android deve identificar o que foi publicado para a nova fatura chegar ao celular. [Relato da organização](contexto-apresentacao.md) · [Critérios de avaliação](../DESAFIO.md)
 
@@ -15,16 +15,16 @@ A Teamworks já distribuía sete miniapps como pacotes npm. Uma alteração em u
 
 A primeira medida descreve o trabalho da Teamworks até a publicação. Meça a espera ao abrir a fatura e o consumo da franquia no Android da apresentação.
 
-## Resultado observado — Dupla 7
+## Resultados do hackathon
 
-As verificações abaixo foram registradas no repositório de entrega da Dupla 7 em 05/12/2026. O histórico Git deste repositório público começa com uma cópia do projeto. Quem tem acesso ao repositório original `hackathon-sandbox-dupla-7` pode consultar os commits citados com `git show --stat <hash>`, por exemplo `git show --stat 351b182` para a verificação das dependências.
+As evidências abaixo vêm do repositório original de entrega do hackathon e foram registradas em 05/12/2026. O histórico Git desta edição pública começa com uma cópia do projeto. Para consultar uma revisão histórica, execute `git show --stat <hash>` em um clone do repositório original. Por exemplo, `git show --stat 351b182` exibe as alterações da verificação de dependências.
 
-| Resultado (X) | Evidência observada (Y) | Como verificamos (Z) |
+| Resultado (X) | Evidência observada (Y) | Método de verificação (Z) |
 |---|---|---|
-| Confirmamos que o sandbox atende às consultas necessárias para montar Home, Conta e Cartão. | As 8 operações da coleção retornaram HTTP 200 em uma execução em 05/12/2026. | Executamos o login e usamos o token nas consultas de Home, cartões, detalhe de cartão, faturas anteriores, conta, saldo e transações. [Modelo público da coleção](../materiais/colecao-postman-digital-banking.example.json) |
-| Abrimos as duas jornadas na mesma sessão em um Android físico (MOD-01). | Login → Home → Minha Conta → Home → Meus Cartões → Faturas anteriores. O saldo, o nome do cartão, o limite disponível e um total do histórico coincidiram com as respostas do sandbox. | Em 05/12/2026, executamos o checkout de desenvolvimento no Expo Go 58.0.5, aparelho 23122PCD1G, Android API 33, via ADB sem fio. Conta corresponde a `aab57ac` e Cartão a `09577ff`. As comparações ocorreram em memória, com os dados da coleção. |
-| Verificamos as fronteiras entre os domínios (MOD-02). | O grafo identificou app → Conta, app → Cartão e remoto → Cartão. As cinco verificações automatizadas passaram, incluindo imports proibidos nos dois sentidos e o retorno de erro do comando. | Executamos `npm run architecture` e `node --test scripts/tests/module-boundaries.check.cjs`. A regra e os casos reproduzíveis estão em `351b182`. |
-| Compilamos a mudança de fatura como código distribuível de Cartão. | A primeira compilação remota gerou 21.943 bytes para v1 e 22.248 bytes para v2, somando container e chunk em cada versão. | Re.Pack produziu os dois conjuntos em `dist/card`. Esses tamanhos correspondem a JavaScript em disco. O custo de transferência, o APK e o efeito no tempo de abertura exigem medição separada. |
+| O sandbox respondeu às consultas de Home, Conta e Cartão. | As 8 operações da coleção retornaram HTTP 200 em uma execução em 05/12/2026. | A execução autenticou no sandbox e usou o token nas consultas de Home, cartões, detalhe de cartão, faturas anteriores, conta, saldo e transações. [Modelo público da coleção](../materiais/colecao-postman-digital-banking.example.json) |
+| As duas jornadas abriram na mesma sessão em um Android físico (MOD-01). | Login → Home → Minha Conta → Home → Meus Cartões → Faturas anteriores. O saldo, o nome do cartão, o limite disponível e um total do histórico coincidiram com as respostas do sandbox. | O teste de 05/12/2026 rodou a versão de desenvolvimento no Expo Go 58.0.5, em um aparelho 23122PCD1G com Android API 33, via ADB sem fio. Conta corresponde a `aab57ac` e Cartão a `09577ff`. As comparações ocorreram em memória, com os dados da coleção. |
+| A verificação de dependências cobriu as fronteiras entre os domínios (MOD-02). | O grafo identificou app → Conta, app → Cartão e remoto → Cartão. As cinco verificações automatizadas passaram, incluindo imports proibidos nos dois sentidos e o retorno de erro do comando. | O grafo foi gerado com `npm run architecture` e as regras foram exercitadas por `node --test scripts/tests/module-boundaries.check.cjs`. A regra e os casos reproduzíveis estão em `351b182`. |
+| A nova apresentação da fatura compilou como código distribuível de Cartão. | A primeira compilação remota gerou 21.943 bytes para v1 e 22.248 bytes para v2, somando container e chunk em cada versão. | Re.Pack produziu os dois conjuntos em `dist/card`. Esses tamanhos correspondem a JavaScript em disco. O custo de transferência, o APK e o efeito no tempo de abertura exigem medição separada. |
 
 ## Medições pendentes no Android
 
@@ -48,7 +48,7 @@ Após a demonstração, registrar o commit, o modelo do aparelho, a condição d
 
 ### O que comparar
 
-**MOD-07 é obrigatório para a entrega.** Produza três builds Android de **release** a partir da mesma revisão, com as mesmas telas, assets, arquitetura de CPU e opções de otimização. Mantenha Conta embutida em todos. Use o app próprio da dupla em instalação limpa para cada variante. O Expo Go tem um binário próprio e seu tamanho não estima o da entrega. [Critérios de entrega no ADR 0001](adr/0001-publicar-cartao-independentemente-do-app.md)
+**MOD-07 é obrigatório para a entrega.** Produza três builds Android de **release** a partir da mesma revisão, com as mesmas telas, assets, arquitetura de CPU e opções de otimização. Mantenha Conta embutida em todos. Use o app de release do projeto em instalação limpa para cada variante. O Expo Go tem um binário próprio e seu tamanho não estima o da entrega. [Critérios de entrega no ADR 0001](adr/0001-publicar-cartao-independentemente-do-app.md)
 
 | Build | O que chega na instalação | Pergunta que a comparação responde |
 |---|---|---|
@@ -97,10 +97,10 @@ Ao apresentar uma medição, identifique os builds usados. B e C comparam o cust
 
 O grafo e o bloqueio de imports foram verificados em `351b182`. Execute `npm run architecture` para reproduzir o grafo e `node --test scripts/tests/module-boundaries.check.cjs` para reproduzir as violações. A seleção automática de testes afetados por um diff continua sem medição. [Recursos das ferramentas](https://monorepo.tools/#best-in-class) · [Comparação por categoria](https://monorepo.tools/compare) · [Critérios da banca](../DESAFIO.md#critérios-de-avaliação)
 
-| Ganho para a equipe | Evidência para usar na apresentação |
+| Ganho no desenvolvimento | Evidência para usar na apresentação |
 |---|---|
 | Entender quem depende de quem (*Understandable*) | Mostrar o grafo gerado das dependências da versão entregue. Apontar onde o app integra os dois domínios e conferir se existe alguma dependência direta entre Conta e Cartão. |
 | Preservar a independência nas próximas mudanças (*Manageable*) | Tentar um import direto de Conta em Cartão e outro de Cartão em Conta em alterações de teste. Registrar os comandos e a saída da verificação mostrando que cada tentativa foi bloqueada. |
 | Evitar trabalho repetido (*Fast*) | Se houver detecção de projetos afetados, alterar apenas a fatura e registrar quantas suítes foram selecionadas do total. Repetir com uma alteração no contrato compartilhado para conferir se os consumidores entram na seleção. |
 
-Na apresentação, atribua à dupla apenas as capacidades reproduzidas na revisão demonstrada. Para comprovar a publicação independente, mostre Cartão v2 no celular e os identificadores do app e de Conta. Para afirmar economia de dados do cliente, cite os KB medidos no Android. Para afirmar economia de tempo da equipe, apresente uma comparação cronometrada de tarefas equivalentes.
+Na apresentação, mostre as capacidades reproduzidas na revisão demonstrada. Para comprovar a publicação independente, mostre Cartão v2 no celular e os identificadores do app e de Conta. Para afirmar economia de dados do cliente, cite os KB medidos no Android. Para afirmar economia de tempo de desenvolvimento, apresente uma comparação cronometrada de tarefas equivalentes.

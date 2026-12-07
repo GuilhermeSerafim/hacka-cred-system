@@ -1,5 +1,5 @@
 import Feather from '@expo/vector-icons/Feather';
-import type { CardScreenProps } from '@dupla7/cartao';
+import type { CardScreenProps } from '@hacka-cred/cartao';
 import { Component, useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Button, Text, View } from 'react-native';
 import { embedded } from './embedded';

@@ -18,7 +18,7 @@ const android = path.join(root, 'android');
 // The Expo config plugin declares the variant and public URLs as task inputs.
 // Native compilation remains incremental between the three comparisons.
 const args = [':app:assembleRelease'];
-if (env.DUPLA7_ANDROID_ABI) args.push('-PreactNativeArchitectures=' + env.DUPLA7_ANDROID_ABI);
+if (env.HACKA_CRED_ANDROID_ABI) args.push('-PreactNativeArchitectures=' + env.HACKA_CRED_ANDROID_ABI);
 if (process.platform === 'win32') run('cmd.exe', ['/d', '/c', 'gradlew.bat', ...args], android);
 else run('./gradlew', args, android);
 const output = path.join(root, 'dist', 'apk');

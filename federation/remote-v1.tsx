@@ -1,1 +1,1 @@
-export { CardScreen as CardEntry } from '@dupla7/cartao';
+export { CardScreen as CardEntry } from '@hacka-cred/cartao';

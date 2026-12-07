@@ -1,5 +1,5 @@
 import { Federated, ScriptManager } from '@callstack/repack/client';
-import type { CardScreenProps } from '@dupla7/cartao';
+import type { CardScreenProps } from '@hacka-cred/cartao';
 import NetInfo from '@react-native-community/netinfo';
 import * as FS from 'expo-file-system/legacy';
 import type { ComponentType } from 'react';
@@ -32,7 +32,7 @@ function initialize() {
           absolute: true,
           cache: false,
         };
-      }, { key: 'dupla7-card-local', priority: 100 });
+      }, { key: 'hackacred-card-local', priority: 100 });
     })().catch(error => { initializing = undefined; throw error; });
   }
   return initializing;

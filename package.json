@@ -5,9 +5,9 @@
   "dependencies": {
     "@callstack/repack": "5.5.0",
     "@callstack/repack-expo": "0.0.1",
-    "@dupla7/cartao": "*",
-    "@dupla7/conta": "*",
     "@expo/vector-icons": "^15.0.2",
+    "@hacka-cred/cartao": "*",
+    "@hacka-cred/conta": "*",
     "@module-federation/enhanced": "2.9.2",
     "@react-native-community/cli": "21.1.1",
     "@react-native-community/cli-platform-android": "^21.1.1",
